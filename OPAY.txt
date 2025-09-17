@@ -1,0 +1,1 @@
+"window.location.href='html-3.html?cp=2400&price=14800'">BUY</button>

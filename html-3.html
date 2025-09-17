@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Method</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      width: 80%;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      border: 1px solid #ddd;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .payment-methods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .payment-method {
+      width: 200px;
+      margin: 20px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .payment-method:hover {
+      background-color: #f0f0f0;
+    }
+    .payment-method img {
+      width: 50px;
+      height; 50px;
+      margin-bottom: 10px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Payment Method</h2>
+    <div class="payment-methods">
+      <div class="payment-method" onclick="window.location.href='bank-transfer.html'">
+        <img src="bank-transfer-logo.png" alt="Bank Transfer Logo">
+        <h3>Bank Transfer</h3>
+	<p id="selected-package"></p>
+    	<p id="selected-price"></p>
+      </div>
+    </div>
+    <script>
+      const urlParams = new URLSearchParams(window.location.search);
+      const cpPackage = urlParams.get('cp');
+      const price = urlParams.get('price');
+
+      document.getElementById('selected-package').innerHTML = cpPackage + ' CP';
+      document.getElementById('selected-price').innerHTML = '₦' + price;
+    </script>
+  </div>
+</body>
+</html>
+

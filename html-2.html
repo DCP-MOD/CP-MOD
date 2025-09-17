@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<title>CP Purchase</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			background-image: url('bg2.jpg');
+			background-color: #ffffff;
+		}
+		.container {
+			width: 80%;
+			margin: 40px auto;
+			padding: 20px;
+			background-color: #f9f9f9;
+			border: 1px solid #ddd;
+			box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+		}
+		.form-group {
+			margin-bottom: 20px;
+		}
+		.form-group label {
+			display: block;
+			margin-bottom: 10px;
+		}
+		.form-group input[type="text"], .form-group input[type="email"], .form-group input[type="tel"] {
+			width: 100%;
+			height: 40px;
+			margin-bottom: 20px;
+			padding: 10px;
+			border: 1px solid #ccc;
+		}
+		.table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+		.table th, .table td {
+			border: 1px solid #ddd;
+			padding: 10px;
+			text-align: left;
+		}
+		.table th {
+			background-color: #f0f0f0;
+		}
+		.buy-button {
+			background-color: #4CAF50;
+			color: #fff;
+			padding: 10px 20px;
+			border: none;
+			border-radius: 5px;
+			cursor: pointer;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+		<h2>CP Purchase</h2>
+		<form>
+			<div class="form-group">
+				<label for="player-id">Player ID:</label>
+				<input type="text" id="player-id" pattern="[A-Za-z0-9]{6,}" required>
+			</div>
+			<div class="form-group">
+				<label for="uid">UID:</label>
+				<input type="text" id="uid" pattern="[0-9]{15,}" required>
+			</div>
+			<div class="form-group">
+				<label for="email">Email:</label>
+				<input type="email" id="email" required>
+			</div>
+			<div class="form-group">
+				<label for="phone-number">Phone Number:</label>
+				<input type="tel" id="phone-number" pattern="[0-9]{10,}" required>
+			</div>
+		</form>
+		<table class="table">
+			<tr>
+				<th>CP Package</th>
+				<th>Price</th>
+				<th>Action</th>
+			</tr>
+			<tr>
+				<td>32400 CP</td>
+				<td>₦290,000</td>
+				<td><button class="buy-button" data-cp="32400" data-price="289800" onclick="validateForm(this)">BUY</button></td>
+			</tr>
+			<tr>
+				<td>21600 CP</td>
+				<td>₦150,000</td>
+				<td><button class="buy-button" data-cp="21600" data-price="149800" onclick="validateForm(this)">BUY</button></td>
+			</tr>
+			<tr>
+				<td>10800 CP</td>
+				<td>₦75,000</td>
+				<td><button class="buy-button" data-cp="10800" data-price="74800" onclick="validateForm(this)">BUY</button></td>
+			</tr>
+			<tr>
+				<td>5000 CP</td>
+				<td>₦35,000</td>
+				<td><button class="buy-button" data-cp="5000" data-price="34800" onclick="validateForm(this)">BUY</button></td>
+			<tr>
+				<td>2400 CP</td>
+				<td>₦15,000</td>
+				<td><button class="buy-button" data-cp="2400" data-price="14800" onclick="validateForm(this)">BUY</button></td>
+			<tr>
+				<td>880 CP</td>
+				<td>₦8,000</td>
+				<td><button class="buy-button" data-cp="880" data-price="7800" onclick="validateForm(this)">BUY</button></td>
+ <script>
+    function validateForm(button) {
+      const playerId = document.getElementById('player-id').value;
+      const uid = document.getElementById('uid').value;
+      const email = document.getElementById('email').value;
+      const phoneNumber = document.getElementById('phone-number').value;
+
+      if (playerId === '' || uid === '' || email === '' || phoneNumber === '') {
+        alert('Please fill in all required fields.');
+      } else {
+        const cpPackage = button.getAttribute("data-cp"); // update this value based on the selected package
+        const price = button.getAttribute("data-price"); // update this value based on the selected package
+        window.location.replace(`html-3.html?cp=${cpPackage}&price=${price}`);
+      }
+    }
+  </script>
+</body>
+
+
